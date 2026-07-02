@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   ZETTO — Design System "Architectural Slate"
+   Neutros quentes + acento configurável (OKLCH). Modo claro padrão,
+   com .dark e .clean opcionais. Tokens crus (tripleto OKLCH) consumidos
+   pelo tailwind.config.js via oklch(var(--token) / <alpha-value>).
+   ========================================================================== */
+:root {
+  --radius: 0.75rem;
+
+  --background: 0.985 0.003 60;
+  --foreground: 0.22 0.008 60;
+  --surface: 1 0 0;
+  --surface-muted: 0.965 0.005 60;
+  --card: 1 0 0;
+  --card-foreground: 0.22 0.008 60;
+  --popover: 1 0 0;
+  --popover-foreground: 0.22 0.008 60;
+  --primary: 0.22 0.008 60;
+  --primary-foreground: 0.985 0.003 60;
+  --secondary: 0.96 0.005 60;
+  --secondary-foreground: 0.22 0.008 60;
+  --muted: 0.96 0.005 60;
+  --muted-foreground: 0.5 0.008 60;
+  --accent: 0.72 0.14 55;
+  --accent-foreground: 0.18 0.02 55;
+  --destructive: 0.58 0.22 25;
+  --destructive-foreground: 0.985 0 0;
+  --success: 0.66 0.16 155;
+  --success-foreground: 0.985 0 0;
+  --border: 0.9 0.005 60;
+  --input: 0.9 0.005 60;
+  --ring: 0.72 0.14 55;
+}
+
+.dark {
+  --background: 0.165 0.004 60;
+  --foreground: 0.96 0.004 60;
+  --surface: 0.215 0.005 60;
+  --surface-muted: 0.27 0.005 60;
+  --card: 0.215 0.005 60;
+  --card-foreground: 0.96 0.004 60;
+  --popover: 0.215 0.005 60;
+  --popover-foreground: 0.96 0.004 60;
+  --primary: 0.78 0.14 55;
+  --primary-foreground: 0.15 0.02 55;
+  --secondary: 0.29 0.005 60;
+  --secondary-foreground: 0.96 0.004 60;
+  --muted: 0.29 0.005 60;
+  --muted-foreground: 0.74 0.006 60;
+  --accent: 0.78 0.14 55;
+  --accent-foreground: 0.15 0.02 55;
+  --destructive: 0.66 0.2 25;
+  --destructive-foreground: 0.985 0 0;
+  --success: 0.72 0.16 155;
+  --success-foreground: 0.15 0.005 60;
+  --border: 0.34 0.005 60;
+  --input: 0.34 0.005 60;
+  --ring: 0.78 0.14 55;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+  }
+  #root {
+    width: 100%;
+    height: 100vh;
+  }
+  /* Setas/spinners discretos em number inputs */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { opacity: 0.4; }
+}
+
+/* Scrollbar coesa com o tema */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb {
+  background: oklch(var(--muted-foreground) / 0.28);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover { background: oklch(var(--muted-foreground) / 0.45); background-clip: padding-box; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* ============================================================================
+   CLEAN MODE — densidade mínima, sem sombras, bordas mais suaves
+   ========================================================================== */
+.clean .shadow-sm,
+.clean .shadow,
+.clean .shadow-md,
+.clean .shadow-lg,
+.clean .shadow-xl { box-shadow: none !important; }
+.clean [class*="rounded-xl"] { border-radius: 0.625rem; }
+.clean .bg-surface { background-color: oklch(var(--background)); }
+.clean main section,
+.clean main .bg-surface { border-color: color-mix(in oklab, oklch(var(--border)), transparent 40%); }
+.clean .kpi-progress { display: none; }
+.clean .kpi-card { padding: 1.25rem; }
+
+/* ============================================================================
+   ANIMAÇÕES — entrada de conteúdo + cenário de mármore (Login/Splash)
+   ========================================================================== */
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-view { animation: viewIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fadeUp 0.6s ease-out; }
+
+/* Lajes de mármore flutuantes */
+@keyframes drift  { 0%,100% { transform: translate3d(0,0,0) rotate(0deg);  } 50% { transform: translate3d(20px,-12px,0) rotate(2deg);  } }
+@keyframes drift2 { 0%,100% { transform: translate3d(0,0,0) rotate(-6deg); } 50% { transform: translate3d(-18px,10px,0) rotate(-9deg); } }
+@keyframes drift3 { 0%,100% { transform: translate3d(0,0,0) rotate(3deg);  } 50% { transform: translate3d(10px,-18px,0) rotate(6deg);  } }
+.slab-a { animation: drift  14s ease-in-out infinite; }
+.slab-b { animation: drift2 18s ease-in-out infinite; }
+.slab-c { animation: drift3 16s ease-in-out infinite; }
+
+/* Veios de mármore que percorrem o fundo */
+@keyframes veinFlow {
+  0% { stroke-dasharray: 0 2000; stroke-dashoffset: 0; opacity: 0; }
+  20% { opacity: 1; }
+  100% { stroke-dasharray: 2000 0; stroke-dashoffset: -200; opacity: 0.9; }
+}
+.vein { stroke-dasharray: 0 2000; animation: veinFlow 9s ease-in-out infinite; }
+.vein-1 { animation-delay: 0s; }
+.vein-2 { animation-delay: 1.2s; }
+.vein-3 { animation-delay: 2.6s; }
+.vein-4 { animation-delay: 3.8s; }
+
+/* Poeira de pedra subindo */
+@keyframes dustFloat {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  15% { opacity: 0.8; }
+  100% { transform: translateY(-120px) translateX(30px); opacity: 0; }
+}
+.dust {
+  position: absolute;
+  width: 3px; height: 3px;
+  border-radius: 9999px;
+  background: color-mix(in oklab, oklch(var(--accent)), white 20%);
+  box-shadow: 0 0 8px color-mix(in oklab, oklch(var(--accent)), transparent 40%);
+  animation: dustFloat linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slab-a, .slab-b, .slab-c, .vein, .dust, .animate-view, .animate-fade-up { animation: none !important; }
+}

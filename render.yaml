@@ -1,0 +1,32 @@
+services:
+  # Backend
+  - type: web
+    name: painel-marmoraria-api
+    env: node
+    plan: free
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - fromDatabase:
+          name: painel-db
+          property: connectionString
+        key: DATABASE_URL
+
+  # Frontend
+  - type: web
+    name: painel-marmoraria-frontend
+    env: static
+    plan: free
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://painel-marmoraria-api.onrender.com/api
+
+databases:
+  - name: painel-db
+    plan: free

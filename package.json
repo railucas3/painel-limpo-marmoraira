@@ -1,0 +1,85 @@
+{
+  "name": "painel-canto-da-pedra",
+  "version": "1.0.0",
+  "description": "Painel de Orçamentos - Marmoraria Canto da Pedra",
+  "main": "electron/main.js",
+  "build": {
+    "appId": "com.marmoraria.painel",
+    "productName": "Marmoraria Canto da Pedra",
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "assets/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "backend",
+        "filter": [
+          "**/*",
+          "!__tests__/**",
+          "!logs/**",
+          "!coverage/**",
+          "!.env",
+          "!src/database/dev.sqlite",
+          "!src/database/test.sqlite"
+        ]
+      },
+      {
+        "from": "frontend/dist",
+        "to": "frontend/dist"
+      }
+    ],
+    "extraFiles": [
+      {
+        "from": "vc-runtime",
+        "to": ".",
+        "filter": [
+          "**/*.dll"
+        ]
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/logo.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "scripts": {
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:electron": "electron .",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" \"wait-on http://localhost:5173 && npm run dev:electron\"",
+    "build:frontend": "cd frontend && npm run build",
+    "rebuild:native": "npx @electron/rebuild -m backend -w sqlite3,bcrypt",
+    "build:electron": "electron-builder",
+    "dist": "npm run build:frontend && npm run build:electron"
+  },
+  "dependencies": {
+    "axios": "^1.13.2",
+    "chart.js": "^4.5.1",
+    "concurrently": "^9.2.1",
+    "electron-is-dev": "^3.0.1",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^3.0.4",
+    "konva": "^10.3.0",
+    "nodemailer": "^7.0.11",
+    "pdfkit": "^0.13.0",
+    "qrcode": "^1.5.4",
+    "qrcode-pix": "^5.0.0",
+    "react-konva": "^18.2.14",
+    "sql.js": "^1.13.0",
+    "wait-on": "^9.0.5"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.6.0",
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3"
+  }
+}

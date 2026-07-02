@@ -1,0 +1,5 @@
+◇ injected env (12) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+AVISO: JWT_SECRET ausente ou inseguro (valor de exemplo). Defina um segredo forte no .env.
+Server running on port 3001
+[32minfo[39m: Audit Log: LOGIN on undefined by user a3ae5ed5-8c52-4d95-9ca1-044fbb39ad1c {"service":"painel-marmoraria","timestamp":"2026-06-10 18:04:04"}

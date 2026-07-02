@@ -1,0 +1,12 @@
+{
+  "from": "Marmoraria Canto da Pedra <comercial@marmorariacantodapedra.com.br>",
+  "transport": {
+    "host": "mail.marmorariacantodapedra.com.br",
+    "port": 465,
+    "secure": true,
+    "auth": {
+      "user": "comercial@marmorariacantodapedra.com.br",
+      "pass": "A192022z*"
+    }
+  }
+}

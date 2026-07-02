@@ -1,0 +1,4 @@
+◇ injected env (10) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+AVISO: JWT_SECRET ausente ou inseguro (valor de exemplo). Defina um segredo forte no .env.
+Server running on port 3009

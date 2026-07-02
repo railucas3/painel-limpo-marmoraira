@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>zetto · Orçamentos de Marmoraria</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Pré-paint: aplica tema/acento antes da pintura para evitar flash -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var p = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var d = t ? t === 'dark' : p;
+          if (d) document.documentElement.classList.add('dark');
+          if (localStorage.getItem('clean') === '1') document.documentElement.classList.add('clean');
+          var A = {
+            orange: ['0.72 0.14 55', '0.78 0.14 55'],
+            terracotta: ['0.62 0.14 35', '0.7 0.14 35'],
+            amber: ['0.78 0.15 80', '0.82 0.15 80'],
+            olive: ['0.62 0.11 125', '0.72 0.12 125'],
+            rose: ['0.66 0.13 18', '0.74 0.13 18'],
+            graphite: ['0.45 0.015 60', '0.7 0.015 60'],
+          };
+          var a = localStorage.getItem('accent') || 'orange';
+          var v = A[a] ? A[a][d ? 1 : 0] : A.orange[d ? 1 : 0];
+          var s = document.documentElement.style;
+          s.setProperty('--accent', v);
+          s.setProperty('--ring', v);
+          s.setProperty('--accent-foreground', d ? '0.15 0.02 60' : '0.18 0.02 60');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

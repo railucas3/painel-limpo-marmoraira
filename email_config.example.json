@@ -1,0 +1,12 @@
+{
+  "from": "Seu Nome <seu-email@provedor.com>",
+  "transport": {
+    "host": "smtp.exemplo.com",
+    "port": 587,
+    "secure": false,
+    "auth": {
+      "user": "seu-usuario",
+      "pass": "sua-senha"
+    }
+  }
+}
